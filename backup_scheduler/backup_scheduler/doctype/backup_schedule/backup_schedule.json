@@ -1,0 +1,102 @@
+{
+ "doctype": "DocType",
+ "name": "Backup Schedule",
+ "module": "Backup Scheduler",
+ "issingle": 1,
+ "engine": "InnoDB",
+ "editable_grid": 0,
+ "custom": 0,
+ "track_changes": 1,
+ "field_order": [
+  "enabled",
+  "schedule_preset",
+  "cron_format",
+  "stop_default_job",
+  "column_break_1",
+  "next_run",
+  "last_run",
+  "last_status",
+  "section_break_1",
+  "last_error"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "0"
+  },
+  {
+   "fieldname": "schedule_preset",
+   "fieldtype": "Select",
+   "label": "Schedule",
+   "options": "Every 6 Hours\nEvery 12 Hours\nTwice Daily (1am and 1pm)\nDaily at 1am\nWeekly (Sunday 1am)\nCustom",
+   "default": "Every 6 Hours"
+  },
+  {
+   "fieldname": "cron_format",
+   "fieldtype": "Data",
+   "label": "Cron Expression",
+   "default": "0 */6 * * *",
+   "description": "minute hour day month weekday, in the site's time zone. Choose Custom above to edit."
+  },
+  {
+   "fieldname": "stop_default_job",
+   "fieldtype": "Check",
+   "label": "Stop the standard daily Google Drive backup",
+   "default": "1"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "next_run",
+   "fieldtype": "Datetime",
+   "label": "Next Run",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_run",
+   "fieldtype": "Datetime",
+   "label": "Last Run",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_status",
+   "fieldtype": "Data",
+   "label": "Last Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "collapsible": 1,
+   "label": "Last Error"
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Code",
+   "label": "Last Error",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "creation": "2026-12-17 20:30:00.000000",
+ "modified": "2026-12-17 20:30:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator"
+}
